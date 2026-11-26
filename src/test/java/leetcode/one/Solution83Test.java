@@ -4,7 +4,7 @@ import leetcode.asked.ListNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static leetcode.one.ListNodeUtils.assertListEquals;
 
 class Solution83Test {
 
@@ -29,15 +29,4 @@ class Solution83Test {
         assertListEquals(new int[]{1, 2, 3}, unit.deleteDuplicates(head));
     }
 
-    private void assertListEquals(int[] expected, ListNode actual) {
-        int index = 0;
-
-        while (actual != null) {
-            assertTrue(index < expected.length, "Returned list contains too many elements");
-            assertEquals(expected[index], actual.val);
-            actual = actual.next;
-            index++;
-        }
-        assertEquals(expected.length, index, "Returned list contains too few elements");
-    }
 }
